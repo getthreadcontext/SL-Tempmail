@@ -5,6 +5,7 @@
   "main": "src/index.ts",
   "scripts": {
     "dev": "tsx src/index.ts",
+    "api": "tsx src/api/main.ts",
     "build": "tsc",
     "start": "node dist/index.js"
   },
@@ -12,6 +13,7 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@types/express": "^5.0.6",
     "@types/mailparser": "^3.4.6",
     "@types/node": "^25.1.0",
     "@types/sqlite3": "^3.1.11",
@@ -22,6 +24,7 @@
   },
   "dependencies": {
     "dotenv": "^17.2.3",
+    "express": "^5.2.1",
     "imapflow": "^1.2.8",
     "mailparser": "^3.9.3",
     "sqlite": "^5.1.1",

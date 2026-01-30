@@ -84,6 +84,15 @@ export async function getAliasIdByEmail(email: string): Promise<number | null> {
 	);
 	return row?.id ?? null;
 }
+
+export async function getAliasById(id: number): Promise<AliasRow | null> {
+	const db = await initDb();
+	const row = await db.get<AliasRow>(
+		"SELECT id, email, note, created_at FROM aliases WHERE id = ?",
+		id
+	);
+	return row ?? null;
+}
 export interface EmailRowInput {
 	uid: number;
 	aliasId: number;

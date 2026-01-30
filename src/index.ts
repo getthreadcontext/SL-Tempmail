@@ -92,16 +92,29 @@ async function main() {
     return;
   }
   if (cmd === "db") {
+    const aliases = await getAllAliases();
     const rows = await getAllEmailRows();
-    console.log(`Found ${rows.length} emails in DB:\n`);
-    for (const row of rows) {
+    console.log(`Found ${aliases.length} aliases and ${rows.length} emails in DB:\n`);
+
+    for (const alias of aliases) {
       console.log("=".repeat(60));
-      console.log(`UID: ${row.uid}`);
-      console.log(`Alias: ${row.alias_email}`);
-      console.log(`From: ${row.from_address || "N/A"}`);
-      console.log(`Date: ${row.date || "Unknown"}`);
-      console.log(`Subject: ${row.subject || "(No Subject)"}`);
+      console.log(`Alias: ${alias.email}`);
+      console.log(`Alias ID: ${alias.id}`);
+      const emailsForAlias = rows.filter((r) => r.alias_id === alias.id);
+      if (emailsForAlias.length === 0) {
+        console.log("No emails stored for this alias.");
+        continue;
+      }
+
+      for (const row of emailsForAlias) {
+        console.log("-".repeat(40));
+        console.log(`UID: ${row.uid}`);
+        console.log(`From: ${row.from_address || "N/A"}`);
+        console.log(`Date: ${row.date || "Unknown"}`);
+        console.log(`Subject: ${row.subject || "(No Subject)"}`);
+      }
     }
+
     console.log("=".repeat(60));
     console.log("DB read complete!");
     return;
