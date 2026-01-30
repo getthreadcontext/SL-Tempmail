@@ -10,3 +10,7 @@ export const imapConfig = {
     rejectUnauthorized: false,
   },
 };
+export const simpleLoginConfig = {
+  apiKey: process.env.SIMPLELOGIN_API_KEY || "",
+  baseUrl: process.env.SIMPLELOGIN_BASE_URL || "https://app.simplelogin.io/api",
+};
